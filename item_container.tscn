@@ -1,0 +1,103 @@
+[gd_scene load_steps=8 format=3 uid="uid://d34gg2dpxdrjt"]
+
+[ext_resource type="Script" uid="uid://t0exreyeolo7" path="res://item_container.gd" id="1_jrueg"]
+
+[sub_resource type="Gradient" id="Gradient_jrueg"]
+offsets = PackedFloat32Array(0.68636364, 0.71363634)
+colors = PackedColorArray(0.89411765, 0.7411765, 0.2901961, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_tnite"]
+gradient = SubResource("Gradient_jrueg")
+width = 24
+height = 24
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_b6olq"]
+offsets = PackedFloat32Array(0.68636364, 0.71363634)
+colors = PackedColorArray(0.7666196, 0.76661956, 0.76661956, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_ttk8k"]
+gradient = SubResource("Gradient_b6olq")
+width = 24
+height = 24
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_kcmgm"]
+offsets = PackedFloat32Array(0.68636364, 0.71363634)
+colors = PackedColorArray(0.75686276, 0.42352942, 0.13725491, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_kg5e7"]
+gradient = SubResource("Gradient_kcmgm")
+width = 24
+height = 24
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[node name="BoxContainer" type="BoxContainer"]
+offset_right = 350.0
+offset_bottom = 66.0
+size_flags_horizontal = 3
+vertical = true
+script = ExtResource("1_jrueg")
+
+[node name="BoxContainer2" type="BoxContainer" parent="."]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="BoxContainer2"]
+layout_mode = 2
+text = "Name"
+
+[node name="LineEdit" type="LineEdit" parent="BoxContainer2"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="DeleteButton" type="Button" parent="BoxContainer2"]
+custom_minimum_size = Vector2(31, 31)
+layout_mode = 2
+text = "X"
+
+[node name="BoxContainer" type="BoxContainer" parent="."]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="BoxContainer"]
+layout_mode = 2
+texture = SubResource("GradientTexture2D_tnite")
+stretch_mode = 3
+
+[node name="GoldSpinBox" type="SpinBox" parent="BoxContainer"]
+layout_mode = 2
+rounded = true
+allow_greater = true
+suffix = "g"
+
+[node name="TextureRect2" type="TextureRect" parent="BoxContainer"]
+layout_mode = 2
+texture = SubResource("GradientTexture2D_ttk8k")
+stretch_mode = 3
+
+[node name="SilverSpinBox" type="SpinBox" parent="BoxContainer"]
+layout_mode = 2
+rounded = true
+allow_greater = true
+suffix = "s"
+
+[node name="TextureRect3" type="TextureRect" parent="BoxContainer"]
+layout_mode = 2
+texture = SubResource("GradientTexture2D_kg5e7")
+stretch_mode = 3
+
+[node name="CopperSpinBox" type="SpinBox" parent="BoxContainer"]
+layout_mode = 2
+rounded = true
+allow_greater = true
+suffix = "c"
+
+[node name="ScrollContainer" type="ScrollContainer" parent="."]
+layout_mode = 2
+
+[connection signal="pressed" from="BoxContainer2/DeleteButton" to="." method="_on_delete_button_pressed"]
+[connection signal="value_changed" from="BoxContainer/GoldSpinBox" to="." method="_on_gold_spin_box_value_changed"]
+[connection signal="value_changed" from="BoxContainer/SilverSpinBox" to="." method="_on_silver_spin_box_value_changed"]
+[connection signal="value_changed" from="BoxContainer/CopperSpinBox" to="." method="_on_copper_spin_box_value_changed"]

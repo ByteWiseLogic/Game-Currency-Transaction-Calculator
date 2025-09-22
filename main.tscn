@@ -1,0 +1,120 @@
+[gd_scene load_steps=8 format=3 uid="uid://veig1uuftw6s"]
+
+[ext_resource type="Script" uid="uid://kjcy3iraxn61" path="res://main.gd" id="1_ig7tw"]
+
+[sub_resource type="Gradient" id="Gradient_vpy52"]
+offsets = PackedFloat32Array(0.68636364, 0.71363634)
+colors = PackedColorArray(0.89411765, 0.7411765, 0.2901961, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_ig7tw"]
+gradient = SubResource("Gradient_vpy52")
+width = 24
+height = 24
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_tnite"]
+offsets = PackedFloat32Array(0.68636364, 0.71363634)
+colors = PackedColorArray(0.7666196, 0.76661956, 0.76661956, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_0xm2m"]
+gradient = SubResource("Gradient_tnite")
+width = 24
+height = 24
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_ttk8k"]
+offsets = PackedFloat32Array(0.68636364, 0.71363634)
+colors = PackedColorArray(0.75686276, 0.42352942, 0.13725491, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_h2yge"]
+gradient = SubResource("Gradient_ttk8k")
+width = 24
+height = 24
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[node name="PanelContainer" type="PanelContainer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ig7tw")
+
+[node name="BoxContainer" type="BoxContainer" parent="."]
+layout_mode = 2
+vertical = true
+
+[node name="Label" type="Label" parent="BoxContainer"]
+layout_mode = 2
+text = "GSC Transaction Calculator"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="BoxContainer"]
+layout_mode = 2
+
+[node name="AddItem" type="Button" parent="BoxContainer"]
+layout_mode = 2
+text = "Add Item"
+
+[node name="ScrollContainer" type="ScrollContainer" parent="BoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 2
+
+[node name="BoxContainer3" type="BoxContainer" parent="BoxContainer/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+vertical = true
+
+[node name="BoxContainer" type="BoxContainer" parent="BoxContainer"]
+layout_mode = 2
+vertical = true
+
+[node name="HSeparator" type="HSeparator" parent="BoxContainer/BoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="BoxContainer/BoxContainer"]
+layout_mode = 2
+text = "Total Transaction Cost"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HSeparator2" type="HSeparator" parent="BoxContainer/BoxContainer"]
+layout_mode = 2
+
+[node name="BoxContainer" type="BoxContainer" parent="BoxContainer/BoxContainer"]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="BoxContainer/BoxContainer/BoxContainer"]
+layout_mode = 2
+texture = SubResource("GradientTexture2D_ig7tw")
+stretch_mode = 3
+
+[node name="GoldLabel" type="Label" parent="BoxContainer/BoxContainer/BoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TextureRect2" type="TextureRect" parent="BoxContainer/BoxContainer/BoxContainer"]
+layout_mode = 2
+texture = SubResource("GradientTexture2D_0xm2m")
+stretch_mode = 3
+
+[node name="SilverLabel" type="Label" parent="BoxContainer/BoxContainer/BoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TextureRect3" type="TextureRect" parent="BoxContainer/BoxContainer/BoxContainer"]
+layout_mode = 2
+texture = SubResource("GradientTexture2D_h2yge")
+stretch_mode = 3
+
+[node name="CopperLabel" type="Label" parent="BoxContainer/BoxContainer/BoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[connection signal="pressed" from="BoxContainer/AddItem" to="." method="_on_add_item_pressed"]

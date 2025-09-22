@@ -1,0 +1,45 @@
+[gd_scene load_steps=2 format=3 uid="uid://veig1uuftw6s"]
+
+[ext_resource type="Script" uid="uid://kjcy3iraxn61" path="res://main.gd" id="1_ig7tw"]
+
+[node name="PanelContainer" type="PanelContainer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ig7tw")
+
+[node name="BoxContainer" type="BoxContainer" parent="."]
+layout_mode = 2
+vertical = true
+
+[node name="Label" type="Label" parent="BoxContainer"]
+layout_mode = 2
+text = "GSC Transaction Calculator"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="BoxContainer"]
+layout_mode = 2
+
+[node name="AddItem" type="Button" parent="BoxContainer"]
+layout_mode = 2
+text = "Add Item"
+
+[node name="ScrollContainer" type="ScrollContainer" parent="BoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 2
+
+[node name="BoxContainer3" type="BoxContainer" parent="BoxContainer/ScrollContainer"]
+layout_mode = 2
+vertical = true
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 0.1
+autostart = true
+
+[connection signal="pressed" from="BoxContainer/AddItem" to="." method="_on_add_item_pressed"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
